@@ -23,8 +23,8 @@
       <div class="col-md-3 col-lg-2 d-flex flex-column p-4 dashboard-sidebar">
         <h3 class="fw-bold mb-4" style="color: var(--amarelo);">SCC-Vendas</h3>
         <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
-          <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center text-white fw-bold fs-4 me-3" style="width: 48px; height: 48px;">C</div>
-          <div><span class="text-white small opacity-75">Olá,</span><h6 class="text-white fw-bold mb-0">Carlos!</h6></div>
+          <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center text-white fw-bold fs-4 me-3" style="width: 48px; height: 48px;" id="avatar-letra"></div>
+          <div><span class="text-white small opacity-75">Olá,</span><h6 class="text-white fw-bold mb-0" id="nome-usuario">!</h6></div>
         </div>
         <ul class="nav flex-column mb-auto gap-1">
           <li class="nav-item"><a href="dashboard.html" class="nav-link active-page p-2 d-flex align-items-center"><span class="d-inline-block bg-white rounded-pill me-2" style="width: 5px; height: 16px;"></span> Início</a></li>
@@ -34,14 +34,15 @@
           <li class="nav-item"><a href="relatorios.html" class="nav-link p-2">Relatórios</a></li>
         </ul>
         <hr class="text-secondary my-4">
-        <div><a href="index.html" class="nav-link fw-bold small p-2">Sair da conta</a></div>
+        <div><a href="index.html" id="btn-sair" class="nav-link fw-bold small p-2">Sair da conta</a></div>
       </div>
+
       <div class="col-md-9 col-lg-10 p-4 p-md-5">
         <div class="top-bar-title p-3 px-4 mb-4 fs-4 fw-bold">Painel de controle</div>
         <div class="row g-4 mb-4">
-          <div class="col-md-4"><div class="card card-metric p-4 text-center"><span class="text-muted mb-2 small text-uppercase fw-semibold">Total de clientes</span><h2 class="fw-bold text-dark mb-0">1.248</h2></div></div>
-          <div class="col-md-4"><div class="card card-metric p-4 text-center"><span class="text-muted mb-2 small text-uppercase fw-semibold">Vendas do mês</span><h2 class="fw-bold text-dark mb-0">R$ 7.250</h2></div></div>
-          <div class="col-md-4"><div class="card card-metric p-4 text-center"><span class="text-muted mb-2 small text-uppercase fw-semibold">Novos pedidos</span><h2 class="fw-bold text-dark mb-0">14</h2></div></div>
+          <div class="col-md-4"><div class="card card-metric p-4 text-center"><span class="text-muted mb-2 small text-uppercase fw-semibold">Total de clientes</span><h2 class="fw-bold text-dark mb-0" id="total-clientes">0</h2></div></div>
+          <div class="col-md-4"><div class="card card-metric p-4 text-center"><span class="text-muted mb-2 small text-uppercase fw-semibold">Vendas do mês</span><h2 class="fw-bold text-dark mb-0" id="vendas-mes">R$ 0,00</h2></div></div>
+          <div class="col-md-4"><div class="card card-metric p-4 text-center"><span class="text-muted mb-2 small text-uppercase fw-semibold">Novos pedidos</span><h2 class="fw-bold text-dark mb-0" id="novos-pedidos">0</h2></div></div>
         </div>
         <div class="table-container position-relative">
           <div class="d-flex justify-content-end mb-3">
@@ -49,12 +50,17 @@
           </div>
           <div class="table-responsive">
             <table class="table align-middle mb-0">
-              <thead><tr class="text-uppercase small text-muted border-bottom"><th class="pb-3">NOME</th><th class="pb-3">PRODUTO</th><th class="pb-3">VALOR</th><th class="pb-3">DATA</th><th class="pb-3">STATUS</th></tr></thead>
-              <tbody>
-                <tr><td class="fw-bold text-dark">João Paulo</td><td class="text-muted">Kit Comércio Local</td><td>R$ 450,00</td><td>07/03/2026</td><td><span class="text-success fw-semibold">Concluido</span></td></tr>
-                <tr><td class="fw-bold text-dark">Maria Barros</td><td class="text-muted">Licença Vendas PDV</td><td>R$ 1.200,00</td><td>05/03/2026</td><td><span class="text-primary fw-semibold">Ativo</span></td></tr>
-                <tr><td class="fw-bold text-dark">Carlos Henrique</td><td class="text-muted">Painel Administrativo</td><td>R$ 2.100,00</td><td>01/03/2026</td><td><span class="text-danger fw-semibold">Pendente</span></td></tr>
-                <tr><td class="fw-bold text-dark">Clínica Santa Maria</td><td class="text-muted">Site Institucional</td><td>R$ 3.500,00</td><td>12/03/2026</td><td><span class="text-success fw-semibold">Concluido</span></td></tr>
+              <thead>
+                <tr class="text-uppercase small text-muted border-bottom">
+                  <th class="pb-3">NOME</th>
+                  <th class="pb-3">PRODUTO</th>
+                  <th class="pb-3">VALOR</th>
+                  <th class="pb-3">DATA</th>
+                  <th class="pb-3">STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaDashboard">
+                <tr><td colspan="5" class="text-center text-muted py-4">Carregando dados...</td></tr>
               </tbody>
             </table>
           </div>
@@ -62,5 +68,91 @@
       </div>
     </div>
   </div>
+
+  <script src="api.js"></script>
+  <script>
+    const dadosSalvos = localStorage.getItem("usuarioLogado");
+
+    if (!dadosSalvos) {
+      window.location.href = "index.html";
+    } else {
+      const usuario = JSON.parse(dadosSalvos);
+      const primeiroNomeRaw = (usuario.nome || "Usuário").trim().split(" ")[0];
+      const primeiroNome = primeiroNomeRaw.charAt(0).toUpperCase() + primeiroNomeRaw.slice(1);
+
+      const elNome = document.getElementById("nome-usuario");
+      const elAvatar = document.getElementById("avatar-letra");
+
+      if (elNome) elNome.textContent = `${primeiroNome}!`;
+      if (elAvatar) elAvatar.textContent = primeiroNome.charAt(0);
+    }
+
+    const btnSair = document.getElementById("btn-sair");
+    if (btnSair) {
+      btnSair.addEventListener("click", function (event) {
+        event.preventDefault();
+        localStorage.removeItem("usuarioLogado");
+        window.location.href = "index.html";
+      });
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function classeStatus(status) {
+      const texto = (status || "").toLowerCase();
+      if (texto.includes("pausa") || texto.includes("pendente")) {
+        return "text-warning fw-semibold text-dark";
+      }
+      if (texto.includes("cancel")) {
+        return "text-danger fw-semibold";
+      }
+      return "text-success fw-semibold";
+    }
+
+    async function carregarDashboard() {
+      try {
+        const [clientes, vendas] = await Promise.all([
+          api.listarClientes(),
+          api.listarVendas()
+        ]);
+
+        const totalFaturado = vendas.reduce((soma, v) => soma + Number(v.valorTotal || 0), 0);
+
+        document.getElementById("total-clientes").textContent = clientes.length;
+        document.getElementById("vendas-mes").textContent = formatarMoeda(totalFaturado);
+        document.getElementById("novos-pedidos").textContent = vendas.length;
+
+        const tbody = document.getElementById("tabelaDashboard");
+        if (!vendas || vendas.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Nenhuma venda registrada ainda.</td></tr>`;
+          return;
+        }
+
+        const recentes = [...vendas].reverse().slice(0, 5);
+        tbody.innerHTML = recentes.map(v => {
+          const produtoTexto = v.quantidade > 1 ? `${v.produto} (${v.quantidade}x)` : (v.produto || "-");
+          return `
+            <tr>
+              <td class="fw-bold text-dark">${v.cliente || "-"}</td>
+              <td class="text-muted">${produtoTexto}</td>
+              <td>${formatarMoeda(v.valorTotal)}</td>
+              <td>${v.dataVenda || "-"}</td>
+              <td><span class="${classeStatus(v.status)}">${v.status || "Concluído"}</span></td>
+            </tr>
+          `;
+        }).join("");
+      } catch (erro) {
+        document.getElementById("tabelaDashboard").innerHTML =
+          `<tr><td colspan="5" class="text-center text-danger py-4">Erro ao carregar indicadores do servidor.</td></tr>`;
+      }
+    }
+
+    carregarDashboard();
+  </script>
 </body>
 </html>

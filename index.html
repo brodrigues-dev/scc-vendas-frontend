@@ -65,5 +65,22 @@
       </div>
     </div>
   </div>
+  <script src="api.js"></script>
+  <script>
+    document.querySelector("form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("password").value;
+
+      try {
+        const usuarioLogado = await api.loginUsuario({ email, senha });
+        localStorage.setItem("usuarioLogado", JSON.stringify(usuarioLogado));
+        window.location.href = "dashboard.html";
+      } catch (erro) {
+        alert(erro.message || "E-mail ou senha inválidos.");
+      }
+    });
+  </script>
 </body>
 </html>

@@ -64,5 +64,30 @@
       </div>
     </div>
   </div>
+<script src="api.js"></script>
+  <script>
+    document.querySelector("form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const sobrenome = document.getElementById("sobrenome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("password").value;
+
+      const novoUsuario = {
+        nome: `${nome} ${sobrenome}`.trim(),
+        email: email,
+        senha: senha
+      };
+
+      try {
+        await api.cadastrarUsuario(novoUsuario);
+        alert("Conta criada com sucesso! Faça login para continuar.");
+        window.location.href = "index.html";
+      } catch (erro) {
+        alert(erro.message || "Erro ao cadastrar usuário.");
+      }
+    });
+  </script>
 </body>
 </html>

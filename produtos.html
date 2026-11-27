@@ -24,8 +24,8 @@
       <div class="col-md-3 col-lg-2 d-flex flex-column p-4 dashboard-sidebar">
         <h3 class="fw-bold mb-4" style="color: var(--amarelo);">SCC-Vendas</h3>
         <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
-          <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center text-white fw-bold fs-4 me-3" style="width: 48px; height: 48px;">C</div>
-          <div><span class="text-white small opacity-75">Olá,</span><h6 class="text-white fw-bold mb-0">Carlos!</h6></div>
+          <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center text-white fw-bold fs-4 me-3" style="width: 48px; height: 48px;" id="avatar-letra"></div>
+          <div><span class="text-white small opacity-75">Olá,</span><h6 class="text-white fw-bold mb-0" id="nome-usuario">!</h6></div>
         </div>
         <ul class="nav flex-column mb-auto gap-1">
           <li class="nav-item"><a href="dashboard.html" class="nav-link p-2">Inicio</a></li>
@@ -35,23 +35,29 @@
           <li class="nav-item"><a href="relatorios.html" class="nav-link p-2">Relatórios</a></li>
         </ul>
         <hr class="text-secondary my-4">
-        <div><a href="index.html" class="nav-link fw-bold small p-2">Sair da conta</a></div>
+        <div><a href="index.html" id="btn-sair" class="nav-link fw-bold small p-2">Sair da conta</a></div>
       </div>
+
       <div class="col-md-9 col-lg-10 p-4 p-md-5">
         <div class="top-bar-title p-3 px-4 mb-4 fs-4 fw-bold">Produtos cadastrados</div>
         <div class="table-container position-relative">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-3">
-            <div class="search-wrapper w-100"><i class="bi bi-search"></i><input type="text" class="search-box" placeholder="Digite o codigo ou o nome do produto"></div>
+            <div class="search-wrapper w-100"><i class="bi bi-search"></i><input type="text" id="campoBusca" class="search-box" placeholder="Digite o código ou o nome do produto"></div>
             <a href="novo_produto.html" class="btn btn-warning fw-bold rounded-pill px-4 shadow-sm py-2 text-nowrap" style="background-color: var(--amarelo); border: none;">+ Novo Produto</a>
           </div>
           <div class="table-responsive">
             <table class="table align-middle mb-0">
-              <thead><tr class="text-uppercase small text-muted border-bottom"><th class="pb-3">CÓD.</th><th class="pb-3">NOME DO PRODUTO</th><th class="pb-3">CATEGORIA</th><th class="pb-3">VALOR</th><th class="pb-3">STATUS</th><th class="pb-3">AÇÕES</th></tr></thead>
-              <tbody>
-                <tr><td class="text-muted fw-semibold">001</td><td class="fw-bold text-dark">Kit Comércio Local</td><td class="text-secondary">Marketing</td><td>R$ 450,00</td><td><span class="text-success fw-semibold">Ativo</span></td><td><a href="#" class="text-decoration-none me-2 fs-5">✏️</a><a href="#" class="text-decoration-none fs-5">🗑️</a></td></tr>
-                <tr><td class="text-muted fw-semibold">002</td><td class="fw-bold text-dark">Licença Vendas PDV</td><td class="text-secondary">Assinatura</td><td>R$ 1.200,00</td><td><span class="text-success fw-semibold">Ativo</span></td><td><a href="#" class="text-decoration-none me-2 fs-5">✏️</a><a href="#" class="text-decoration-none fs-5">🗑️</a></td></tr>
-                <tr><td class="text-muted fw-semibold">003</td><td class="fw-bold text-dark">Painel Administrativo</td><td class="text-secondary">Web</td><td>R$ 2.100,00</td><td><span class="text-danger fw-semibold">Pendente</span></td><td><a href="#" class="text-decoration-none me-2 fs-5">✏️</a><a href="#" class="text-decoration-none fs-5">🗑️</a></td></tr>
-                <tr><td class="text-muted fw-semibold">004</td><td class="fw-bold text-dark">Site Institucional</td><td class="text-secondary">Web Design</td><td>R$ 3.500,00</td><td><span class="text-success fw-semibold">Ativo</span></td><td><a href="#" class="text-decoration-none me-2 fs-5">✏️</a><a href="#" class="text-decoration-none fs-5">🗑️</a></td></tr>
+              <thead>
+                <tr class="text-uppercase small text-muted border-bottom">
+                  <th class="pb-3">CÓD.</th>
+                  <th class="pb-3">NOME DO PRODUTO</th>
+                  <th class="pb-3">VALOR</th>
+                  <th class="pb-3">STATUS</th>
+                  <th class="pb-3">AÇÕES</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaProdutos">
+                <tr><td colspan="5" class="text-center text-muted py-4">Carregando produtos...</td></tr>
               </tbody>
             </table>
           </div>
@@ -59,5 +65,95 @@
       </div>
     </div>
   </div>
+
+  <script src="api.js"></script>
+  <script>
+    // 1. Verificar usuário logado e preencher barra lateral
+    const dadosSalvos = localStorage.getItem("usuarioLogado");
+    if (!dadosSalvos) {
+      window.location.href = "index.html";
+    } else {
+      const usuario = JSON.parse(dadosSalvos);
+      const primeiroNomeRaw = (usuario.nome || "Usuário").trim().split(" ")[0];
+      const primeiroNome = primeiroNomeRaw.charAt(0).toUpperCase() + primeiroNomeRaw.slice(1);
+      document.getElementById("nome-usuario").textContent = `${primeiroNome}!`;
+      document.getElementById("avatar-letra").textContent = primeiroNome.charAt(0);
+    }
+
+    document.getElementById("btn-sair").addEventListener("click", function (event) {
+      event.preventDefault();
+      localStorage.removeItem("usuarioLogado");
+      window.location.href = "index.html";
+    });
+
+    // 2. Carregar e renderizar produtos do back-end
+    let listaProdutos = [];
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function renderizarTabela(produtos) {
+      const tbody = document.getElementById("tabelaProdutos");
+
+      if (!produtos || produtos.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Nenhum produto cadastrado. Clique em "+ Novo Produto" para adicionar.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = produtos.map(prod => {
+        const codigoFormatado = String(prod.idProduto).padStart(3, "0");
+        const nomeSeguro = (prod.nome || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `
+          <tr>
+            <td class="text-muted fw-semibold">${codigoFormatado}</td>
+            <td class="fw-bold text-dark">${prod.nome || "-"}</td>
+            <td class="text-secondary fw-semibold">${formatarMoeda(prod.preco)}</td>
+            <td><span class="text-success fw-semibold">Ativo</span></td>
+            <td>
+              <a href="novo_produto.html?id=${prod.idProduto}" class="text-decoration-none me-2 fs-5" title="Editar">✏️</a>
+              <a href="#" onclick="excluirProduto(${prod.idProduto}, '${nomeSeguro}'); return false;" class="text-decoration-none fs-5" title="Excluir">🗑️</a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function carregarProdutos() {
+      try {
+        listaProdutos = await api.listarProdutos();
+        renderizarTabela(listaProdutos);
+      } catch (erro) {
+        document.getElementById("tabelaProdutos").innerHTML =
+          `<tr><td colspan="5" class="text-center text-danger py-4">Erro ao conectar com o servidor. Verifique se o back-end está rodando.</td></tr>`;
+      }
+    }
+
+    async function excluirProduto(id, nome) {
+      if (!confirm(`Deseja realmente excluir o produto "${nome}"?`)) return;
+
+      try {
+        await api.apagarProduto(id);
+        await carregarProdutos();
+      } catch (erro) {
+        alert(erro.message || "Erro ao excluir produto.");
+      }
+    }
+
+    // 3. Filtro de busca em tempo real
+    document.getElementById("campoBusca").addEventListener("input", function () {
+      const termo = this.value.toLowerCase().trim();
+      const filtrados = listaProdutos.filter(prod =>
+        String(prod.idProduto).padStart(3, "0").includes(termo) ||
+        (prod.nome && prod.nome.toLowerCase().includes(termo))
+      );
+      renderizarTabela(filtrados);
+    });
+
+    carregarProdutos();
+  </script>
 </body>
 </html>

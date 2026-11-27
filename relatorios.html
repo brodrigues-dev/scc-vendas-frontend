@@ -23,8 +23,8 @@
       <div class="col-md-3 col-lg-2 d-flex flex-column p-4 dashboard-sidebar">
         <h3 class="fw-bold mb-4" style="color: var(--amarelo);">SCC-Vendas</h3>
         <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
-          <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center text-white fw-bold fs-4 me-3" style="width: 48px; height: 48px;">C</div>
-          <div><span class="text-white small opacity-75">Olá,</span><h6 class="text-white fw-bold mb-0">Carlos!</h6></div>
+          <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center text-white fw-bold fs-4 me-3" style="width: 48px; height: 48px;" id="avatar-letra"></div>
+          <div><span class="text-white small opacity-75">Olá,</span><h6 class="text-white fw-bold mb-0" id="nome-usuario">!</h6></div>
         </div>
         <ul class="nav flex-column mb-auto gap-1">
           <li class="nav-item"><a href="dashboard.html" class="nav-link p-2">Inicio</a></li>
@@ -34,30 +34,58 @@
           <li class="nav-item"><a href="relatorios.html" class="nav-link active-page p-2 d-flex align-items-center"><span class="d-inline-block bg-white rounded-pill me-2" style="width: 5px; height: 16px;"></span> Relatórios</a></li>
         </ul>
         <hr class="text-secondary my-4">
-        <div><a href="index.html" class="nav-link fw-bold small p-2">Sair da conta</a></div>
+        <div><a href="index.html" id="btn-sair" class="nav-link fw-bold small p-2">Sair da conta</a></div>
       </div>
+
       <div class="col-md-9 col-lg-10 p-4 p-md-5">
         <div class="top-bar-title p-3 px-4 mb-4 fs-4 fw-bold d-flex justify-content-between align-items-center">
           <span>Relatórios Gerenciais</span>
-          <span class="badge bg-warning text-dark fs-6 fw-normal px-3 py-2">Mês Base: Março/2026</span>
+          <span class="badge bg-warning text-dark fs-6 fw-normal px-3 py-2" id="mesBaseBadge">Mês Base</span>
         </div>
         <div class="row g-4 mb-4">
-          <div class="col-md-4"><div class="card card-metric p-4"><span class="text-muted mb-1 small text-uppercase fw-semibold">Faturamento Consolidado</span><h3 class="fw-bold text-dark mb-0">R$ 28.450,00</h3><small class="text-success mt-2 fw-semibold"><i class="bi bi-graph-up-arrow"></i> Desempenho positivo</small></div></div>
-          <div class="col-md-4"><div class="card card-metric p-4"><span class="text-muted mb-1 small text-uppercase fw-semibold">Volume de Pedidos</span><h3 class="fw-bold text-dark mb-0">48 Transações</h3><small class="text-secondary mt-2">Média de 1.6 pedidos/dia</small></div></div>
-          <div class="col-md-4"><div class="card card-metric p-4"><span class="text-muted mb-1 small text-uppercase fw-semibold">Taxa de Conversão Ativa</span><h3 class="fw-bold text-dark mb-0">91.6%</h3><small class="text-success mt-2 fw-semibold"><i class="bi bi-check-circle"></i> Ótima retenção</small></div></div>
+          <div class="col-md-4">
+            <div class="card card-metric p-4">
+              <span class="text-muted mb-1 small text-uppercase fw-semibold">Faturamento Consolidado</span>
+              <h3 class="fw-bold text-dark mb-0" id="relFaturamento">R$ 0,00</h3>
+              <small class="text-success mt-2 fw-semibold"><i class="bi bi-graph-up-arrow"></i> Desempenho atualizado</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card card-metric p-4">
+              <span class="text-muted mb-1 small text-uppercase fw-semibold">Volume de Pedidos</span>
+              <h3 class="fw-bold text-dark mb-0" id="relPedidos">0 Transações</h3>
+              <small class="text-secondary mt-2" id="relTicketMedio">Ticket médio: R$ 0,00</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card card-metric p-4">
+              <span class="text-muted mb-1 small text-uppercase fw-semibold">Base Cadastrada</span>
+              <h3 class="fw-bold text-dark mb-0" id="relBaseAtiva">0 Clientes</h3>
+              <small class="text-success mt-2 fw-semibold" id="relProdutosAtivos"><i class="bi bi-check-circle"></i> 0 produtos no catálogo</small>
+            </div>
+          </div>
         </div>
+
         <div class="report-container">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-3">
-            <div class="w-100"><input type="text" class="filter-box w-100" style="max-width: 320px;" placeholder="Filtrar relatórios por nome..."></div>
-            <a href="#" class="btn btn-warning fw-bold rounded-pill px-4 shadow-sm py-2 text-nowrap" style="background-color: var(--amarelo); border: none;"><i class="bi bi-file-earmark-plus me-2"></i> Exportar Novo Relatório</a>
+            <div class="w-100"><input type="text" id="filtroRelatorio" class="filter-box w-100" style="max-width: 320px;" placeholder="Filtrar relatórios por nome..."></div>
+            <a href="#" id="btnExportarRelatorio" class="btn btn-warning fw-bold rounded-pill px-4 shadow-sm py-2 text-nowrap" style="background-color: var(--amarelo); border: none;"><i class="bi bi-file-earmark-plus me-2"></i> Exportar Novo Relatório</a>
           </div>
           <div class="table-responsive">
             <table class="table align-middle mb-0">
-              <thead><tr class="text-uppercase small text-muted border-bottom"><th class="pb-3">CÓD.</th><th class="pb-3">DESCRIÇÃO DO RELATÓRIO</th><th class="pb-3">CATEGORIA</th><th class="pb-3">DATA DE CORTE</th><th class="pb-3">TOTAL APURADO</th><th class="pb-3">STATUS</th><th class="pb-3">AÇÕES</th></tr></thead>
-              <tbody>
-                <tr><td class="text-muted fw-semibold">REF-01</td><td class="fw-bold text-dark">Fechamento Consolidado de Vendas</td><td class="text-secondary">Financeiro</td><td>07/03/2026</td><td class="fw-semibold text-dark">R$ 7.250,00</td><td><span class="text-success fw-semibold">Processado</span></td><td><a href="#" class="text-decoration-none me-2 fs-5" title="Baixar PDF">📥</a><a href="#" class="text-decoration-none fs-5" title="Imprimir Relatório">🖨️</a></td></tr>
-                <tr><td class="text-muted fw-semibold">REF-02</td><td class="fw-bold text-dark">Auditoria de Cadastros de Clientes</td><td class="text-secondary">Comercial</td><td>05/03/2026</td><td class="fw-semibold text-dark">1.248 Cadastros</td><td><span class="text-success fw-semibold">Processado</span></td><td><a href="#" class="text-decoration-none me-2 fs-5" title="Baixar PDF">📥</a><a href="#" class="text-decoration-none fs-5" title="Imprimir Relatório">🖨️</a></td></tr>
-                <tr><td class="text-muted fw-semibold">REF-03</td><td class="fw-bold text-dark">Desempenho por Linha de Produtos</td><td class="text-secondary">Produtos</td><td>01/03/2026</td><td class="fw-semibold text-dark">R$ 14.100,00</td><td><span class="text-warning fw-semibold">Em auditoria</span></td><td><a href="#" class="text-decoration-none me-2 fs-5" title="Baixar PDF">📥</a><a href="#" class="text-decoration-none fs-5" title="Imprimir Relatório">🖨️</a></td></tr>
+              <thead>
+                <tr class="text-uppercase small text-muted border-bottom">
+                  <th class="pb-3">CÓD.</th>
+                  <th class="pb-3">DESCRIÇÃO DO RELATÓRIO</th>
+                  <th class="pb-3">CATEGORIA</th>
+                  <th class="pb-3">DATA DE CORTE</th>
+                  <th class="pb-3">TOTAL APURADO</th>
+                  <th class="pb-3">STATUS</th>
+                  <th class="pb-3">AÇÕES</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaRelatorios">
+                <tr><td colspan="7" class="text-center text-muted py-4">Consolidando relatórios...</td></tr>
               </tbody>
             </table>
           </div>
@@ -65,5 +93,158 @@
       </div>
     </div>
   </div>
+
+  <script src="api.js"></script>
+  <script>
+    const dadosSalvos = localStorage.getItem("usuarioLogado");
+    if (!dadosSalvos) {
+      window.location.href = "index.html";
+    } else {
+      const usuario = JSON.parse(dadosSalvos);
+      const primeiroNomeRaw = (usuario.nome || "Usuário").trim().split(" ")[0];
+      const primeiroNome = primeiroNomeRaw.charAt(0).toUpperCase() + primeiroNomeRaw.slice(1);
+      document.getElementById("nome-usuario").textContent = `${primeiroNome}!`;
+      document.getElementById("avatar-letra").textContent = primeiroNome.charAt(0);
+    }
+
+    document.getElementById("btn-sair").addEventListener("click", function (event) {
+      event.preventDefault();
+      localStorage.removeItem("usuarioLogado");
+      window.location.href = "index.html";
+    });
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    let relatoriosGerados = [];
+    let dadosBrutos = { clientes: [], produtos: [], vendas: [] };
+
+    function renderizarRelatorios(lista) {
+      const tbody = document.getElementById("tabelaRelatorios");
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">Nenhum relatório encontrado para o filtro informado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = lista.map(item => `
+        <tr>
+          <td class="text-muted fw-semibold">${item.codigo}</td>
+          <td class="fw-bold text-dark">${item.descricao}</td>
+          <td class="text-secondary">${item.categoria}</td>
+          <td>${item.data}</td>
+          <td class="fw-semibold text-dark">${item.total}</td>
+          <td><span class="text-success fw-semibold">${item.status}</span></td>
+          <td>
+            <a href="#" onclick="exportarCSV(); return false;" class="text-decoration-none me-2 fs-5" title="Baixar CSV">📥</a>
+            <a href="#" onclick="window.print(); return false;" class="text-decoration-none fs-5" title="Imprimir Relatório">🖨️</a>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportarCSV() {
+      const linhas = [
+        ["Codigo", "Cliente", "Produto", "Quantidade", "Valor Total", "Data", "Status"].join(";"),
+        ...dadosBrutos.vendas.map(v => [
+          String(v.idVenda).padStart(3, "0"),
+          v.cliente || "",
+          v.produto || "",
+          v.quantidade || 1,
+          Number(v.valorTotal || 0).toFixed(2).replace(".", ","),
+          v.dataVenda || "",
+          v.status || "Concluído"
+        ].join(";"))
+      ];
+
+      const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "relatorio_scc_vendas.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function carregarRelatorios() {
+      const hoje = new Date();
+      const mesAno = hoje.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+      const mesFormatado = mesAno.charAt(0).toUpperCase() + mesAno.slice(1);
+      document.getElementById("mesBaseBadge").textContent = `Mês Base: ${mesFormatado}`;
+
+      try {
+        const [clientes, produtos, vendas] = await Promise.all([
+          api.listarClientes(),
+          api.listarProdutos(),
+          api.listarVendas()
+        ]);
+
+        dadosBrutos = { clientes, produtos, vendas };
+
+        const faturamento = vendas.reduce((soma, v) => soma + Number(v.valorTotal || 0), 0);
+        const ticketMedio = vendas.length > 0 ? faturamento / vendas.length : 0;
+        const somaCatalogo = produtos.reduce((soma, p) => soma + Number(p.preco || 0), 0);
+        const dataHoje = hoje.toLocaleDateString("pt-BR");
+
+        document.getElementById("relFaturamento").textContent = formatarMoeda(faturamento);
+        document.getElementById("relPedidos").textContent = `${vendas.length} Transações`;
+        document.getElementById("relTicketMedio").textContent = `Ticket médio: ${formatarMoeda(ticketMedio)}`;
+        document.getElementById("relBaseAtiva").textContent = `${clientes.length} Clientes`;
+        document.getElementById("relProdutosAtivos").innerHTML = `<i class="bi bi-check-circle"></i> ${produtos.length} produtos no catálogo`;
+
+        relatoriosGerados = [
+          {
+            codigo: "REF-01",
+            descricao: "Fechamento Consolidado de Vendas",
+            categoria: "Financeiro",
+            data: dataHoje,
+            total: formatarMoeda(faturamento),
+            status: "Processado"
+          },
+          {
+            codigo: "REF-02",
+            descricao: "Auditoria de Cadastros de Clientes",
+            categoria: "Comercial",
+            data: dataHoje,
+            total: `${clientes.length} Cadastros`,
+            status: "Processado"
+          },
+          {
+            codigo: "REF-03",
+            descricao: "Desempenho por Linha de Produtos",
+            categoria: "Produtos",
+            data: dataHoje,
+            total: `${produtos.length} Itens (${formatarMoeda(somaCatalogo)})`,
+            status: "Processado"
+          }
+        ];
+
+        renderizarRelatorios(relatoriosGerados);
+      } catch (erro) {
+        document.getElementById("tabelaRelatorios").innerHTML =
+          `<tr><td colspan="7" class="text-center text-danger py-4">Erro ao consolidar relatórios do servidor.</td></tr>`;
+      }
+    }
+
+    document.getElementById("filtroRelatorio").addEventListener("input", function () {
+      const termo = this.value.toLowerCase().trim();
+      const filtrados = relatoriosGerados.filter(r =>
+        r.codigo.toLowerCase().includes(termo) ||
+        r.descricao.toLowerCase().includes(termo) ||
+        r.categoria.toLowerCase().includes(termo)
+      );
+      renderizarRelatorios(filtrados);
+    });
+
+    document.getElementById("btnExportarRelatorio").addEventListener("click", function (event) {
+      event.preventDefault();
+      exportarCSV();
+    });
+
+    carregarRelatorios();
+  </script>
 </body>
 </html>
